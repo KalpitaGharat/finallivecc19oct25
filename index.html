@@ -1,0 +1,75 @@
+<html>
+  <head>
+    <title>Live CC By Kamal Sir</title>
+    <style>
+      * {font-family: "cambridge"; box-sizing: border-box;}
+      body { background: linear-gradient(135deg, #2c3e50, #bdc3c7); text-align: center;}
+      h1 {font-size: 50px; color: white; font-family: "Times New Roman"; }
+      form { margin-top: 25px; background: white; width: 50%; margin: auto;padding: 30px; border-radius: 5px; }
+      input[type="number"] {font-size: 25px;  border-radius: 5px; border: 2px solid #2e3a59; padding: 10px 20px; margin-bottom: 20px;}
+      input[type="submit"] {font-size: 25px; padding: 10px 25px, border-radius: 20px; border: none;background-color: brown ; color: white; cursor: pointer; transition: 0.3s; }  
+      h2 {
+        width: 50%;
+        margin: 30px auto;
+        border: solid 2px #2e3a59;
+        border-radius: 25px;
+        padding: 15px;
+        background-color: white;
+        color: #2e3a59;
+        font-size: 35px;
+      }
+	.radio-group {
+        margin-bottom: 30px;
+        font-size: 30px;
+      }
+
+    </style>
+  </head>
+  <body>
+   </br>
+    <h1>💲🪙 Live Currency Convertor App 💸💰</h1>
+
+    <form onsubmit="show(event)">
+      <input type="number" step="0.01" id="amt" placeholder="Enter amount in INR"/>
+      <br /><br />
+      <div class="radio-group">
+        <label><input type="radio" name="currency" value="USD" checked /> USD</label>
+        <label><input type="radio" name="currency" value="GBP" /> GBP</label>
+        <label><input type="radio" name="currency" value="SGD" /> SGD</label>
+      </div>
+      <input type="submit" value="Convert" />
+    </form>
+
+    <h2 id="msg"></h2>
+
+    <script>
+      function show(event) {
+        event.preventDefault();
+        let amt = document.getElementById("amt");
+        let msg = document.getElementById("msg");
+        let currency = document.querySelector('input[name="currency"]:checked').value;
+
+        if (amt.value === "") {
+          alert("Please enter the amount");
+          msg.innerHTML = "";
+          amt.focus();
+          return;
+        }
+
+        let url = "https://api.exchangerate-api.com/v4/latest/INR";
+        fetch(url)
+          .then((res) => res.json())
+          .then((data) => {
+            let rate = data.rates[currency];
+            let aid = parseFloat(amt.value);
+            let converted = aid * rate;
+            let ans = `${currency} ${converted.toFixed(2)}`;
+            msg.innerHTML = ans;
+          })
+          .catch((err) => {
+            alert("Issue: " + err);
+          });
+      }
+    </script>
+  </body>
+</html>
